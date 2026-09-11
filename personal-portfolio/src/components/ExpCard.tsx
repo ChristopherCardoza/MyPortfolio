@@ -31,7 +31,7 @@ export const ExpCard = ({
         <p className="mt-1 text-sm text-neutral-300">
           {instituteLabel} <span className="text-white">{institute}</span>
         </p>
-        <p className="mt-2 text-neutral-400">{desc}</p>
+        {desc ? <p className="mt-2 text-neutral-400">{desc}</p> : null}
       </div>
     </motion.div>
   );
