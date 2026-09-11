@@ -8,8 +8,11 @@ import { motion } from 'motion/react';
 import { ExpCard } from '@/components/ExpCard';
 import { SectionHeader } from '@/components/SectionHeader';
 import { ToolsCard } from '@/components/ToolsCard';
-import { education, experience, tools } from '@/constants';
+import { education, experience, toolCategories, tools } from '@/constants';
 import { fadeUp, staggerContainer } from '@/lib/animations';
+
+const toolsGridClassName =
+  'grid gap-4 justify-start [grid-template-columns:repeat(2,minmax(0,calc((100%-3rem)/4)))] sm:[grid-template-columns:repeat(3,minmax(0,calc((100%-3rem)/4)))]';
 
 export const Resume = () => {
   return (
@@ -78,23 +81,32 @@ export const Resume = () => {
           </motion.div>
         </div>
 
-        <div>
-          <SectionHeader title="My Favorite Tools" className="mb-6" />
-          <motion.div
-            variants={staggerContainer()}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            className="grid gap-4 justify-start [grid-template-columns:repeat(2,minmax(0,calc((100%-3rem)/4)))] sm:[grid-template-columns:repeat(3,minmax(0,calc((100%-3rem)/4)))]"
-          >
-            {tools.map((tool) => (
-              <ToolsCard
-                key={tool.label}
-                imgSrc={tool.imgSrc}
-                label={tool.label}
-              />
-            ))}
-          </motion.div>
+        <div className="flex flex-col gap-10">
+          <SectionHeader title="My Favorite Tools" className="mb-0" />
+          {toolCategories.map((category) => (
+            <div key={category}>
+              <h3 className="mb-4 text-xl font-semibold text-white">
+                {category}
+              </h3>
+              <motion.div
+                variants={staggerContainer()}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.15 }}
+                className={toolsGridClassName}
+              >
+                {tools
+                  .filter((tool) => tool.category === category)
+                  .map((tool) => (
+                    <ToolsCard
+                      key={tool.label}
+                      imgSrc={tool.imgSrc}
+                      label={tool.label}
+                    />
+                  ))}
+              </motion.div>
+            </div>
+          ))}
         </div>
       </motion.div>
     </section>

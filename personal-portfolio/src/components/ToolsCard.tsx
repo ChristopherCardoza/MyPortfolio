@@ -8,7 +8,7 @@ import { motion } from 'motion/react';
 import { fadeUp } from '@/lib/animations';
 import type { ToolsType } from '@/types';
 
-type ToolsCardProps = ToolsType;
+type ToolsCardProps = Pick<ToolsType, 'imgSrc' | 'label'>;
 
 export const ToolsCard = ({ imgSrc, label }: ToolsCardProps) => {
   return (

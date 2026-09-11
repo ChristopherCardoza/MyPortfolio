@@ -15,6 +15,7 @@ export type ExperienceType = {
 export type ToolsType = {
   imgSrc: string;
   label: string;
+  category: 'Languages' | 'Frameworks' | 'Developer Tools';
 };
 
 export type LinksType = {

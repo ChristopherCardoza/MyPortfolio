@@ -97,40 +97,119 @@ const experience: ExperienceType[] = [
   },
 ];
 
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons';
+
 const tools: ToolsType[] = [
+  // Languages
   {
-    label: 'Figma',
-    imgSrc: '/images/tools/figma.svg',
-  },
-  {
-    label: 'CSS',
-    imgSrc: '/images/tools/css3.svg',
-  },
-  {
-    label: 'Tailwind CSS',
-    imgSrc: '/images/tools/tailwindcss.svg',
-  },
-  {
-    label: 'React',
-    imgSrc: '/images/tools/react.svg',
+    label: 'C#',
+    imgSrc: `${DEVICON}/csharp/csharp-original.svg`,
+    category: 'Languages',
   },
   {
     label: 'JavaScript',
     imgSrc: '/images/tools/javascript.svg',
+    category: 'Languages',
+  },
+  {
+    label: 'TypeScript',
+    imgSrc: `${DEVICON}/typescript/typescript-original.svg`,
+    category: 'Languages',
+  },
+  {
+    label: 'Python',
+    imgSrc: `${DEVICON}/python/python-original.svg`,
+    category: 'Languages',
+  },
+  {
+    label: 'SQL',
+    imgSrc: `${DEVICON}/azuresqldatabase/azuresqldatabase-original.svg`,
+    category: 'Languages',
+  },
+  {
+    label: 'HTML/CSS',
+    imgSrc: `${DEVICON}/html5/html5-original.svg`,
+    category: 'Languages',
+  },
+  {
+    label: 'Bash',
+    imgSrc: `${DEVICON}/bash/bash-original.svg`,
+    category: 'Languages',
+  },
+  // Frameworks
+  {
+    label: 'React',
+    imgSrc: '/images/tools/react.svg',
+    category: 'Frameworks',
   },
   {
     label: 'Node.js',
     imgSrc: '/images/tools/nodejs.svg',
+    category: 'Frameworks',
   },
   {
-    label: 'Express.js',
-    imgSrc: '/images/tools/expressjs.svg',
+    label: 'Next.js',
+    imgSrc: `${DEVICON}/nextjs/nextjs-original.svg`,
+    category: 'Frameworks',
   },
   {
-    label: 'Mongodb',
-    imgSrc: '/images/tools/mongodb.svg',
+    label: 'Jest',
+    imgSrc: `${DEVICON}/jest/jest-plain.svg`,
+    category: 'Frameworks',
+  },
+  {
+    label: 'ASP.NET Core',
+    imgSrc: `${DEVICON}/dotnetcore/dotnetcore-original.svg`,
+    category: 'Frameworks',
+  },
+  {
+    label: 'Prisma',
+    imgSrc: `${DEVICON}/prisma/prisma-original.svg`,
+    category: 'Frameworks',
+  },
+  {
+    label: 'FastAPI',
+    imgSrc: `${DEVICON}/fastapi/fastapi-original.svg`,
+    category: 'Frameworks',
+  },
+  // Developer Tools
+  {
+    label: 'Git',
+    imgSrc: `${DEVICON}/git/git-original.svg`,
+    category: 'Developer Tools',
+  },
+  {
+    label: 'Docker',
+    imgSrc: `${DEVICON}/docker/docker-original.svg`,
+    category: 'Developer Tools',
+  },
+  {
+    label: 'Jira',
+    imgSrc: `${DEVICON}/jira/jira-original.svg`,
+    category: 'Developer Tools',
+  },
+  {
+    label: 'VS Code',
+    imgSrc: `${DEVICON}/vscode/vscode-original.svg`,
+    category: 'Developer Tools',
+  },
+  {
+    label: 'Visual Studio',
+    imgSrc: `${DEVICON}/visualstudio/visualstudio-plain.svg`,
+    category: 'Developer Tools',
+  },
+  {
+    label: 'PyCharm',
+    imgSrc: `${DEVICON}/pycharm/pycharm-original.svg`,
+    category: 'Developer Tools',
   },
 ];
+
+const toolCategories = [
+  'Languages',
+  'Frameworks',
+  'Developer Tools',
+] as const;
 
 export {
   socialLinks,
@@ -138,5 +217,6 @@ export {
   education,
   experience,
   tools,
+  toolCategories,
   navLinks,
 };
