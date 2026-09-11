@@ -30,7 +30,7 @@ export const Hero = () => {
           variants={fadeUp}
           className="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl"
         >
-          I'm Chris, Full Stack Developer
+          Hi I'm Chris, Full Stack Developer 😎
         </motion.h1>
 
         <motion.p
