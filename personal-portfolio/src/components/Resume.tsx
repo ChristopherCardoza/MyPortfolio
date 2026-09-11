@@ -85,7 +85,7 @@ export const Resume = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4"
+            className="grid gap-4 justify-start [grid-template-columns:repeat(2,minmax(0,calc((100%-3rem)/4)))] sm:[grid-template-columns:repeat(3,minmax(0,calc((100%-3rem)/4)))]"
           >
             {tools.map((tool) => (
               <ToolsCard
