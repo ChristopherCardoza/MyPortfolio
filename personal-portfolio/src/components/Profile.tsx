@@ -13,7 +13,7 @@ export const Profile = () => {
     <aside className="max-w-3xl border m-6 border-neutral-600 bg-neutral-900 text-white p-6 rounded-lg lg:sticky">
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-x-10">
-          <h1 className="text-3xl font-bold">Chris</h1>
+          <h1 className="text-3xl font-bold">Christopher Cardoza</h1>
           <p className="text-sm">Full-Stack Developer</p>
         </div>
 
@@ -38,7 +38,7 @@ export const Profile = () => {
           >
             Based in:
           </p>
-          <p className="text-lg capitalize">Based in Montreal, QC</p>
+          <p className="text-lg capitalize">Montreal, QC</p>
         </div>
 
         <div className="flex gap-3 pt-2 text-neutral-500">

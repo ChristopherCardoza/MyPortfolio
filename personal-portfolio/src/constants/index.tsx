@@ -13,14 +13,12 @@ import type {
  */
 import {
   Briefcase,
-  Facebook,
   FileText,
+  Github,
   Home,
-  Instagram,
+  Linkedin,
   Mail,
-  Twitter,
   User,
-  Youtube,
 } from 'lucide-react';
 
 const navLinks: LinksType[] = [
@@ -37,24 +35,14 @@ const navLinks: LinksType[] = [
 
 const socialLinks: LinksType[] = [
   {
-    icon: Facebook,
-    label: 'Facebook',
-    link: '/#',
+    icon: Linkedin,
+    label: 'LinkedIn',
+    link: 'https://www.linkedin.com/in/christopher-cardoza-0435062a2/',
   },
   {
-    icon: Instagram,
-    label: 'Instagram',
-    link: '/#',
-  },
-  {
-    icon: Twitter,
-    label: 'Twitter',
-    link: '/#',
-  },
-  {
-    icon: Youtube,
-    label: 'Youtube',
-    link: '/#',
+    icon: Github,
+    label: 'GitHub',
+    link: 'https://github.com/ChristopherCardoza',
   },
 ];
 
