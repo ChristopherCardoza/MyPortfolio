@@ -3,6 +3,7 @@
  * @license Apache-2.0
  */
 
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -21,6 +22,8 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { ContactFormValues } from '@/types';
 
+const CONTACT_EMAIL = 'cardozachristopher1@gmail.com';
+
 const contactSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   email: z.string().email('Enter a valid email'),
@@ -29,6 +32,8 @@ const contactSchema = z.object({
 });
 
 export const Contact = () => {
+  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -39,9 +44,40 @@ export const Contact = () => {
     },
   });
 
-  const onSubmit = (values: ContactFormValues) => {
-    console.log(values);
-    form.reset();
+  const isSubmitting = form.formState.isSubmitting;
+
+  const onSubmit = async (values: ContactFormValues) => {
+    setStatus('idle');
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${CONTACT_EMAIL}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: values.name,
+            email: values.email,
+            phone: values.phone,
+            message: values.message,
+            _subject: `Portfolio contact from ${values.name}`,
+            _replyto: values.email,
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setStatus('success');
+      form.reset();
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -117,9 +153,21 @@ export const Contact = () => {
             )}
           />
 
-          <Button type="submit" size="lg" className="w-fit">
-            Send message
+          <Button type="submit" size="lg" className="w-fit" disabled={isSubmitting}>
+            {isSubmitting ? 'Sending...' : 'Send message'}
           </Button>
+
+          {status === 'success' ? (
+            <p className="text-sm text-green-400">
+              Message sent! I'll get back to you soon.
+            </p>
+          ) : null}
+
+          {status === 'error' ? (
+            <p className="text-sm text-destructive">
+              Something went wrong. Please try again or email me directly.
+            </p>
+          ) : null}
         </form>
       </Form>
     </section>
