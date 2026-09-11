@@ -48,28 +48,38 @@ const socialLinks: LinksType[] = [
 
 const projectsData: ProjectType[] = [
   {
-    imgSrc: '/images/project-ph-1.jpeg',
-    title: 'Full stack music app',
-    tags: ['API', 'Development'],
-    projectLink: 'https://musify-5al0.onrender.com/',
+    imgSrc: '/images/projects/world-cup-predictor.jpg',
+    title: 'World Cup Predictor',
+    tags: ['Python', 'scikit-learn', 'FastAPI', 'ASP.NET Core', 'SQLite'],
+    projectLink:
+      'https://github.com/ChristopherCardoza/worldcup-2026-predictor',
   },
   {
-    imgSrc: '/images/project-ph-2.jpeg',
-    title: 'Full stack music app',
-    tags: ['API', 'Development'],
-    projectLink: 'https://musify-5al0.onrender.com/',
+    imgSrc: '/images/projects/autodidact.jpg',
+    title: 'Autodidact',
+    tags: ['Next.js', 'React', 'TypeScript', 'Prisma', 'Supabase', 'Groq'],
+    projectLink: 'https://github.com/ChristopherCardoza/Autodidact',
   },
   {
-    imgSrc: '/images/project-ph-3.jpeg',
-    title: 'Full stack music app',
-    tags: ['API', 'Development'],
-    projectLink: 'https://musify-5al0.onrender.com/',
+    imgSrc: '/images/projects/gamevault.jpg',
+    title: 'GameVault',
+    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Jest'],
+    projectLink:
+      'https://github.com/ChristopherCardoza/GameVault_Web2_FinalProject',
   },
   {
-    imgSrc: '/images/project-ph-4.jpeg',
-    title: 'Full stack music app',
-    tags: ['API', 'Development'],
-    projectLink: 'https://musify-5al0.onrender.com/',
+    imgSrc: '/images/projects/clash-royalemon.jpg',
+    title: 'Clash RoyaléMon',
+    tags: ['C#', 'WPF', '.NET 9'],
+    projectLink:
+      'https://github.com/ChristopherCardoza/Programming3_Final-Project',
+  },
+  {
+    imgSrc: '/images/projects/aquarium-manager.jpg',
+    title: 'Aquarium Manager',
+    tags: ['HTML', 'CSS', 'JavaScript', 'jQuery', 'Express', 'SQL Server'],
+    projectLink:
+      'https://github.com/ChristopherCardoza/Web-1-AquariumManager-Final-Project-2025',
   },
 ];
 
