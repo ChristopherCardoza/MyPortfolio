@@ -84,16 +84,16 @@ const education: ExperienceType[] = [
 
 const experience: ExperienceType[] = [
   {
-    year: '2021 – 2022',
-    title: 'Frontend Developer Intern',
-    institute: 'PixelForge Studio',
-    desc: 'Built and optimized responsive websites, collaborating closely with designers and backend teams.',
+    year: 'November 2025 – Present',
+    title: 'AI Data Annotation Generalist',
+    institute: 'Outlier, Remote',
+    desc: 'Evaluate and annotate AI-generated prompts and responses according to detailed quality, accuracy, and relevance criteria.',
   },
   {
-    year: '2022 – Present',
-    title: 'UI Engineer',
-    institute: 'Freelance / Remote Work',
-    desc: 'Designed and developed web interfaces for SaaS startups using React, Tailwind, and Figma.',
+    year: 'July 2023 – August 2025',
+    title: 'Crew Member',
+    institute: "McDonald's, Lasalle, QC",
+    desc: 'Provided customer service, prepared food and beverages, and processed orders efficiently in a fast-paced environment.',
   },
 ];
 
