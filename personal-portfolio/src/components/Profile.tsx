@@ -10,7 +10,7 @@ import { socialLinks } from "@/constants";
 
 export const Profile = () => {
   return (
-    <aside className="max-w-3xl border m-6 border-neutral-600 bg-neutral-900 text-white p-6 rounded-lg lg:sticky">
+    <aside className="relative z-10 m-6 max-w-3xl rounded-lg border border-neutral-600 bg-neutral-900 p-6 text-white lg:sticky">
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between gap-x-10">
           <h1 className="text-3xl font-bold">Christopher Cardoza</h1>

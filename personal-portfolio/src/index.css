@@ -125,6 +125,61 @@
   }
 
   body {
-    @apply bg-background text-foreground font-syne;
+    @apply bg-transparent text-foreground font-syne;
+  }
+}
+
+@keyframes meshMove1 {
+  0%,
+  100% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  25% {
+    transform: translate(5%, 10%) scale(1.05);
+  }
+  50% {
+    transform: translate(10%, 5%) scale(0.95);
+  }
+  75% {
+    transform: translate(5%, -5%) scale(1.02);
+  }
+}
+
+@keyframes meshMove2 {
+  0%,
+  100% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  33% {
+    transform: translate(-10%, 8%) scale(1.08);
+  }
+  66% {
+    transform: translate(-5%, -5%) scale(0.95);
+  }
+}
+
+@keyframes meshMove3 {
+  0%,
+  100% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  50% {
+    transform: translate(-8%, -10%) scale(1.1);
+  }
+}
+
+@keyframes meshMove4 {
+  0%,
+  100% {
+    transform: translate(0%, 0%) scale(1);
+  }
+  25% {
+    transform: translate(15%, -10%) scale(0.9);
+  }
+  50% {
+    transform: translate(-10%, 15%) scale(1.1);
+  }
+  75% {
+    transform: translate(-15%, -5%) scale(0.95);
   }
 }
