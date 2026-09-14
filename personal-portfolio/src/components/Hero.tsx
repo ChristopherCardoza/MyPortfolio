@@ -37,8 +37,8 @@ export const Hero = () => {
           variants={fadeUp}
           className="max-w-2xl text-lg text-neutral-400"
         >
-          Building modern web experiences with clean design, solid architecture,
-          and thoughtful interactions.
+          Building modern experiences with clean design, solid architecture, and
+          thoughtful interactions.
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex flex-wrap gap-4 pt-2">

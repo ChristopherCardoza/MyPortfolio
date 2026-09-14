@@ -3,16 +3,16 @@
  * @license Apache-2.0
  */
 
-import { motion } from 'motion/react';
+import { motion } from "motion/react";
 
-import { ExpCard } from '@/components/ExpCard';
-import { SectionHeader } from '@/components/SectionHeader';
-import { ToolsCard } from '@/components/ToolsCard';
-import { education, experience, toolCategories, tools } from '@/constants';
-import { fadeUp, staggerContainer } from '@/lib/animations';
+import { ExpCard } from "@/components/ExpCard";
+import { SectionHeader } from "@/components/SectionHeader";
+import { ToolsCard } from "@/components/ToolsCard";
+import { education, experience, toolCategories, tools } from "@/constants";
+import { fadeUp, staggerContainer } from "@/lib/animations";
 
 const toolsGridClassName =
-  'grid gap-4 justify-start [grid-template-columns:repeat(2,minmax(0,calc((100%-3rem)/4)))] sm:[grid-template-columns:repeat(3,minmax(0,calc((100%-3rem)/4)))]';
+  "grid gap-4 justify-start [grid-template-columns:repeat(2,minmax(0,calc((100%-3rem)/4)))] sm:[grid-template-columns:repeat(3,minmax(0,calc((100%-3rem)/4)))]";
 
 export const Resume = () => {
   return (
@@ -29,10 +29,13 @@ export const Resume = () => {
         viewport={{ once: true, amount: 0.1 }}
         className="flex flex-col gap-12"
       >
-        <motion.p variants={fadeUp} className="max-w-2xl text-lg text-neutral-400">
-          Here's a look at my academic background and the roles that shaped how
-          I design, build, and ship software. Each step sharpened my focus on
-          clean architecture and user-centered development.
+        <motion.p
+          variants={fadeUp}
+          className="max-w-2xl text-lg text-neutral-400"
+        >
+          Here's a look at my academic background and the roles that shaped who
+          I am ✌️. Each step sharpened my focus on becoming the developer I am
+          today.
         </motion.p>
 
         <div>
