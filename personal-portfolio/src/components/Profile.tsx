@@ -18,7 +18,7 @@ export const Profile = () => {
         </div>
 
         <img
-          src="/Avatar.jpg"
+          src={`${import.meta.env.BASE_URL}Avatar.jpg`}
           alt="Chris"
           className="mx-auto w-full rounded-2xl object-cover lg:w-96"
         />

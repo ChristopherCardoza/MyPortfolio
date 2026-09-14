@@ -46,7 +46,10 @@ export const Hero = () => {
             <a href="#projects">My projects</a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="/Christopher_Cardoza_Resume.pdf" download>
+            <a
+              href={`${import.meta.env.BASE_URL}Christopher_Cardoza_Resume.pdf`}
+              download
+            >
               Download CV
             </a>
           </Button>
