@@ -32,7 +32,7 @@ jobs:
         working-directory: ./personal-portfolio
 
       - name: Upload production artifacts
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           # Change "dist" to "build" if using standard Create React App
           path: "./personal-portfolio/dist"
