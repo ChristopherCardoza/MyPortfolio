@@ -20,7 +20,7 @@ export const Profile = () => {
         <img
           src="/Avatar.jpg"
           alt="Chris"
-          className="lg:w-96 rounded-2xl object-cover"
+          className="mx-auto w-full rounded-2xl object-cover lg:w-96"
         />
         <div className="mt-6">
           <p
