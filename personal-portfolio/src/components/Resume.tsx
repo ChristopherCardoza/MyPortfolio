@@ -12,7 +12,7 @@ import { education, experience, toolCategories, tools } from "@/constants";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 
 const toolsGridClassName =
-  "grid gap-4 justify-start [grid-template-columns:repeat(2,minmax(0,calc((100%-3rem)/4)))] sm:[grid-template-columns:repeat(3,minmax(0,calc((100%-3rem)/4)))]";
+  "grid grid-cols-2 gap-4 justify-start sm:[grid-template-columns:repeat(3,minmax(0,calc((100%-3rem)/4)))]";
 
 export const Resume = () => {
   return (
