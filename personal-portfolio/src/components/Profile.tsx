@@ -12,8 +12,8 @@ export const Profile = () => {
   return (
     <aside className="relative z-10 m-6 max-w-3xl rounded-lg border border-neutral-600 bg-neutral-900 p-6 text-white lg:sticky">
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between gap-x-10">
-          <h1 className="text-3xl font-bold">Christopher Cardoza</h1>
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-x-6">
+          <h1 className="text-2xl font-bold sm:text-3xl">Christopher Cardoza</h1>
           <p className="text-sm">Full-Stack Developer</p>
         </div>
 
