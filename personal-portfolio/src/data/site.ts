@@ -22,6 +22,8 @@ export type Job = {
   title: string;
   org: string;
   description: string;
+  /** Public-folder path. Replaces the text monogram when set. */
+  logo?: string;
 };
 
 export type School = {
@@ -31,6 +33,7 @@ export type School = {
   badge: string;
   /** Dashed “still ahead” card. */
   planned?: boolean;
+  logo?: string;
 };
 
 export type Skill = {
@@ -57,6 +60,8 @@ export type FloatingLogo = {
   hideOnMobile?: boolean;
   /** Nudge a logo on small screens so it stays off the hero buttons. */
   mobile?: { x: string; y: string };
+  /** File extension in `public/logos`. Defaults to svg. */
+  ext?: "svg" | "png";
 };
 
 /** Prefix a public-folder path with the GitHub Pages base (`/MyPortfolio/`). */
@@ -89,8 +94,7 @@ export const hero = {
   availability: "Open to Summer 2027 internships",
   firstName: "Chris",
   lastName: "Cardoza",
-  summaryLead: "Full-stack developer & CS student in Montreal. I build with",
-  stack: ["C# / .NET", "React / Next.js", "SQL"],
+  summary: "Full-stack developer & CS student in Montreal.",
   primaryCta: "View my projects",
   primaryHref: "#projects",
 };
@@ -101,12 +105,14 @@ export const heroTags = [
     side: "l" as const,
     kicker: "Studying",
     lines: ["CS @ John Abbott College", "DEC · May 2027"],
+    logo: "images/john-abbott.png",
   },
   {
     id: "tagR",
     side: "r" as const,
     kicker: "Next",
-    lines: ["Concordia University", "Montreal, QC"],
+    lines: ["Syndicate Vision", "Winter 2027"],
+    logo: "images/syndicate-vision.png",
   },
 ];
 
@@ -131,6 +137,8 @@ export const floatingLogos: FloatingLogo[] = [
   { name: "VS Code", file: "vscode", x: "76%", y: "40%", size: 58, rotate: -4, depth: -0.6, duration: 7.6, delay: -4.5, back: true, hideOnMobile: true },
   { name: "JavaScript", file: "javascript", x: "38%", y: "82%", size: 58, rotate: 7, depth: -1, duration: 8.4, delay: -3, back: true, hideOnMobile: true },
   { name: "GitHub", file: "github", x: "52%", y: "6%", size: 54, rotate: -6, depth: -0.2, duration: 9, delay: -5, back: true, hideOnMobile: true },
+  { name: "Cursor", file: "cursor", x: "18%", y: "34%", size: 74, rotate: -6, depth: -0.5, duration: 8.1, delay: -1.2 },
+  { name: "Grok Bot", file: "grok", ext: "png", x: "90%", y: "42%", size: 74, rotate: 7, depth: -0.42, duration: 7.6, delay: -2.6 },
 ];
 
 export const projectsSection = {
@@ -195,6 +203,7 @@ export const experienceSection = {
 export const experience: Job[] = [
   {
     mark: "SV",
+    logo: "images/syndicate-vision.png",
     badge: "Incoming",
     when: "WINTER 2027",
     title: "Incoming Internship",
@@ -209,10 +218,25 @@ export const contactSection = {
   lead: "I’m looking for a Summer 2027 software development internship. Grab my CV or say hi.",
 };
 
+export const devpost = {
+  title: "Check out my Devpost",
+  href: "https://devpost.com/ChristopherCardoza?ref_content=user-portfolio&ref_feature=portfolio&ref_medium=global-nav",
+  project: {
+    title: "HeyJenna",
+    ribbon: "HackDécouverte Winner",
+    description:
+      "Turns a real floor plan and a moodboard into a furnished 3D room, then finds IKEA pieces that fit the space, the look, and a student budget. 1st place at HackDécouverte II.",
+    image: "images/projects/hey-jenna.jpg",
+    imageAlt: "HeyJenna landing page — every room starts as a feeling",
+    href: "https://devpost.com/software/hey-jenna",
+    tags: ["React", "TypeScript", "NestJS", "Three.js", "Python"],
+  },
+};
+
 export const educationSection = {
-  kicker: "Education",
-  title: "Where I’m learning.",
-  lead: "A technical DEC in Computer Science at John Abbott, then on to university in Montreal.",
+  kicker: "Education & Experience",
+  title: "Where I’m headed.",
+  lead: "A technical DEC in Computer Science at John Abbott, then a winter internship at Syndicate Vision.",
 };
 
 export const education: School[] = [
@@ -221,13 +245,15 @@ export const education: School[] = [
     title: "Technical DEC in Computer Science",
     where: "John Abbott College · Sainte-Anne-de-Bellevue, QC",
     badge: "In progress",
+    logo: "images/john-abbott.png",
   },
   {
-    when: "NEXT · AFTER MAY 2027",
-    title: "Concordia University",
-    where: "Montreal, QC · program to be confirmed",
-    badge: "Planned",
+    when: "NEXT · WINTER 2027",
+    title: "Syndicate Vision",
+    where: "Winter internship · Montreal, QC",
+    badge: "Next",
     planned: true,
+    logo: "images/syndicate-vision.png",
   },
 ];
 
@@ -245,6 +271,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "JavaScript", icon: "logos/javascript.svg" },
       { name: "TypeScript", icon: "logos/typescript.svg" },
       { name: "Python", icon: "logos/python.svg" },
+      { name: "Kotlin", icon: "logos/kotlin.svg" },
       { name: "SQL", icon: "logos/sql.svg" },
       { name: "HTML/CSS", icon: "logos/html5.svg" },
       { name: "Bash", icon: "logos/bash.svg" },
@@ -271,14 +298,9 @@ export const skillGroups: SkillGroup[] = [
       { name: "VS Code", icon: "logos/vscode.svg" },
       { name: "Visual Studio", icon: "logos/visualstudio.svg" },
       { name: "PyCharm", icon: "logos/pycharm.svg" },
+      { name: "Cursor", icon: "logos/cursor.svg" },
+      { name: "ClickUp", icon: "logos/clickup.svg" },
+      { name: "Android Studio", icon: "logos/androidstudio.svg" },
     ],
   },
-];
-
-export const concepts = [
-  "OOP",
-  "Relational DB design",
-  "REST APIs",
-  "OAuth",
-  "Agile",
 ];

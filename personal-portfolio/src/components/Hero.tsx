@@ -27,22 +27,7 @@ export function Hero() {
             <span>{hero.lastName}</span>
           </h1>
           <p className="sub cta-fade" id="sub">
-            {hero.summaryLead}
-            {hero.stack.map((item, index) => {
-              const separator =
-                index === 0
-                  ? " "
-                  : index === hero.stack.length - 1
-                    ? " and "
-                    : ", ";
-              return (
-                <span key={item}>
-                  {separator}
-                  <strong>{item}</strong>
-                </span>
-              );
-            })}
-            .
+            {hero.summary}
           </p>
           <div className="cta cta-fade" id="cta">
             <a className="btn btn-primary" href={hero.primaryHref}>
@@ -71,6 +56,13 @@ export function Hero() {
               id={tag.id}
               aria-hidden="true"
             >
+              {"logo" in tag && tag.logo ? (
+                <img
+                  className="tag-logo"
+                  src={publicUrl(tag.logo)}
+                  alt=""
+                />
+              ) : null}
               <small>{tag.kicker}</small>
               {tag.lines.map((line, lineIndex) => (
                 <span key={line}>
