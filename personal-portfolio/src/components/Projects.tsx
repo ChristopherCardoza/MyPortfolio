@@ -23,16 +23,17 @@ export function Projects() {
         <div className="sec-head rv">
           <div>
             <div className="kicker">Devpost</div>
-            <h2>
-              <a href={devpost.href} target="_blank" rel="noopener noreferrer">
-                {devpost.title}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-            </h2>
+            <h2>{devpost.title}</h2>
           </div>
-          <p className="lead">
-            Hackathon builds, including a first-place project.
-          </p>
+          <a
+            className="btn btn-primary"
+            href={devpost.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Devpost
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
         <a
           className="feature rv"

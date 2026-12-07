@@ -730,8 +730,8 @@ h2 {
   margin-top: 88px;
 }
 
-.devpost h2 a:hover {
-  color: var(--blue);
+.devpost .sec-head .btn {
+  flex: none;
 }
 
 .feature {
