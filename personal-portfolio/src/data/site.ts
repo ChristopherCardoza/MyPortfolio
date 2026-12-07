@@ -269,6 +269,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "JavaScript", icon: "logos/javascript.svg" },
       { name: "TypeScript", icon: "logos/typescript.svg" },
       { name: "Python", icon: "logos/python.svg" },
+      { name: "Kotlin", icon: "logos/kotlin.svg" },
       { name: "SQL", icon: "logos/sql.svg" },
       { name: "HTML/CSS", icon: "logos/html5.svg" },
       { name: "Bash", icon: "logos/bash.svg" },
@@ -295,14 +296,9 @@ export const skillGroups: SkillGroup[] = [
       { name: "VS Code", icon: "logos/vscode.svg" },
       { name: "Visual Studio", icon: "logos/visualstudio.svg" },
       { name: "PyCharm", icon: "logos/pycharm.svg" },
+      { name: "Cursor", icon: "logos/cursor.svg" },
+      { name: "ClickUp", icon: "logos/clickup.svg" },
+      { name: "Android Studio", icon: "logos/androidstudio.svg" },
     ],
   },
-];
-
-export const concepts = [
-  "OOP",
-  "Relational DB design",
-  "REST APIs",
-  "OAuth",
-  "Agile",
 ];

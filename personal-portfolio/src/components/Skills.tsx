@@ -1,4 +1,4 @@
-import { concepts, publicUrl, skillGroups, skillsSection } from "@/data/site";
+import { publicUrl, skillGroups, skillsSection } from "@/data/site";
 
 import { SectionHeading } from "./SectionHeading";
 
@@ -27,12 +27,6 @@ export function Skills() {
                 ))}
               </div>
             </div>
-          ))}
-        </div>
-        <div className="concepts rv">
-          <b>Concepts</b>
-          {concepts.map((concept) => (
-            <span key={concept}>{concept}</span>
           ))}
         </div>
       </div>

@@ -1180,32 +1180,6 @@ h2 {
   height: 24px;
 }
 
-.concepts {
-  margin-top: 26px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-}
-
-.concepts b {
-  font: 600 13px "Geist Mono", ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink-2);
-  margin-right: 6px;
-}
-
-.concepts span {
-  padding: 8px 16px;
-  border-radius: 999px;
-  border: 1px solid var(--blue-m);
-  color: var(--blue-d);
-  font-weight: 500;
-  font-size: 14px;
-  background: var(--blue-l);
-}
-
 footer {
   background: #fff;
   padding: 34px 0 46px;
