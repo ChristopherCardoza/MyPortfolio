@@ -1,54 +1,53 @@
-/**
- * @copyright 2026 Christopher Cardoza
- * @license Apache-2.0
- */
+import type { Project } from "@/data/site";
+import { publicUrl } from "@/data/site";
 
-import { motion } from 'motion/react';
-
-import { fadeUp } from '@/lib/animations';
-import type { ProjectType } from '@/types';
-
-type ProjectCardProps = Pick<ProjectType, 'imgSrc' | 'title' | 'projectLink'> & {
-  tags?: string[];
+type ProjectCardProps = {
+  project: Project;
+  index: number;
 };
 
-export const ProjectCard = ({
-  imgSrc,
-  title,
-  projectLink,
-  tags,
-}: ProjectCardProps) => {
+export function ProjectCard({ project, index }: ProjectCardProps) {
+  const number = String(index + 1).padStart(2, "0");
+
   return (
-    <motion.div variants={fadeUp} className="group">
-      <a
-        href={projectLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block overflow-hidden rounded-lg border border-neutral-600 bg-neutral-900 transition duration-200 hover:border-primary"
-      >
-        <div className="aspect-video overflow-hidden bg-neutral-800">
-          <img
-            src={imgSrc}
-            alt={title}
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-          />
+    <a
+      className="card rv"
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div className="shot">
+        <img
+          src={publicUrl(project.image)}
+          alt={project.imageAlt}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="num">{number}</span>
+      </div>
+      <div className="body">
+        <h3>
+          {project.title}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </h3>
+        <p>{project.description}</p>
+        <div className="tags">
+          {project.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
         </div>
-        <div className="p-4">
-          <h3 className="text-lg font-semibold text-white">{title}</h3>
-          {tags && tags.length > 0 ? (
-            <div className="mt-2 flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-md border border-neutral-600 px-2 py-0.5 text-xs text-neutral-400"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      </a>
-    </motion.div>
+        <span className="sr-only"> (opens in a new tab)</span>
+      </div>
+    </a>
   );
-};
+}

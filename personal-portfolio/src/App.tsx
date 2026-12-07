@@ -3,20 +3,38 @@
  * @license Apache-2.0
  */
 
-import { About } from '@/components/About';
-import { Contact } from '@/components/Contact';
-import { Hero } from '@/components/Hero';
-import { Projects } from '@/components/Projects';
-import { Resume } from '@/components/Resume';
+import { ContactBand } from "@/components/ContactBand";
+import { Education } from "@/components/Education";
+import { Experience } from "@/components/Experience";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { Nav } from "@/components/Nav";
+import { Projects } from "@/components/Projects";
+import { Skills } from "@/components/Skills";
+import { useReveal } from "@/hooks/useReveal";
 
 export const App = () => {
+  useReveal();
+
   return (
-    <main className="mx-auto flex max-w-4xl flex-col container p-10 lg:max-w-6xl lg:pr-10 lg:pl-0">
-      <Hero />
-      <Projects />
-      <About />
-      <Resume />
-      <Contact />
-    </main>
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main">
+        <Hero />
+        <section className="panel" id="projects">
+          <div className="container">
+            <Projects />
+            <Experience />
+            <ContactBand />
+            <Education />
+          </div>
+        </section>
+        <Skills />
+      </main>
+      <Footer />
+    </>
   );
 };
