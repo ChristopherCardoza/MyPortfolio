@@ -31,6 +31,11 @@ export function Projects() {
             target="_blank"
             rel="noopener noreferrer"
           >
+            <img
+              className="btn-logo"
+              src={publicUrl("logos/devpost.png")}
+              alt=""
+            />
             Devpost
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
