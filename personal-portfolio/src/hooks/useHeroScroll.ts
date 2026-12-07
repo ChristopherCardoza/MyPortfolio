@@ -3,8 +3,11 @@ import { useEffect, type RefObject } from "react";
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value));
 
-/** Ease-out cubic, same curve as the approved prototype. */
-const easeOut = (t: number) => 1 - (1 - t) ** 3;
+/** Ease-in-out so the rise starts and settles gently instead of lurching. */
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+
+/** How quickly the hero catches the real scroll position, per frame. */
+const FOLLOW = 0.18;
 
 type FloatItem = { el: HTMLElement; depth: number; x: number };
 
@@ -13,8 +16,10 @@ type FloatItem = { el: HTMLElement; depth: number; x: number };
  * the cutout rises in front of the blue circle, caption tags hold, then
  * the section unpins so the photo scrolls away.
  *
- * Timing matches the prototype (rise finishes at 62% of the pin,
- * tags enter from 50% to 70%). Reduced motion skips the scrub.
+ * The displayed position eases toward window.scrollY so mouse-wheel ticks
+ * glide instead of stepping. Timing still matches the prototype (rise
+ * finishes at 62% of the pin, tags enter from 50% to 70%). Reduced motion
+ * skips the scrub and the follow.
  */
 export function useHeroScroll(heroRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -63,11 +68,21 @@ export function useHeroScroll(heroRef: RefObject<HTMLElement | null>) {
       el.style.pointerEvents = "";
     };
 
-    let frame = 0;
+    let range = 0;
+    let mobile = false;
+    let viewportH = window.innerHeight;
+    let targetY = window.scrollY;
+    let shownY = targetY;
+    let running = 0;
+    let alive = true;
 
-    const update = () => {
-      frame = 0;
+    const measure = () => {
+      viewportH = window.innerHeight;
+      range = Math.max(0, hero.offsetHeight - viewportH);
+      mobile = window.innerWidth < 640;
+    };
 
+    const apply = (y: number) => {
       if (motion.matches) {
         for (const el of [photo, halo, copy, sub, eyebrow, cta, cue, tagL, tagR]) {
           clearInline(el);
@@ -78,11 +93,8 @@ export function useHeroScroll(heroRef: RefObject<HTMLElement | null>) {
         return;
       }
 
-      const range = hero.offsetHeight - window.innerHeight;
-      const y = window.scrollY;
       const progress = range <= 0 ? 0 : clamp(y / range);
-      const rise = easeOut(clamp(progress / 0.62));
-      const mobile = window.innerWidth < 640;
+      const rise = smoothstep(clamp(progress / 0.62));
 
       photo.style.transform = `translate(-50%, ${(1 - rise) * 105}%)`;
       halo.style.opacity = String(clamp(rise * 1.4));
@@ -105,7 +117,7 @@ export function useHeroScroll(heroRef: RefObject<HTMLElement | null>) {
         eyebrow.style.pointerEvents =
           fade > 0.8 ? "none" : "";
 
-      const tags = easeOut(clamp((progress - 0.5) / 0.2));
+      const tags = smoothstep(clamp((progress - 0.5) / 0.2));
       tagL.style.opacity = tagR.style.opacity = String(tags);
       tagL.style.transform = `translateX(${(1 - tags) * -24}px)`;
       tagR.style.transform = `translateX(${(1 - tags) * 24}px)`;
@@ -115,7 +127,7 @@ export function useHeroScroll(heroRef: RefObject<HTMLElement | null>) {
       tagL.setAttribute("aria-hidden", tagHidden);
       tagR.setAttribute("aria-hidden", tagHidden);
 
-      const traveled = Math.min(y, Math.max(range, 0));
+      const traveled = Math.min(Math.max(y, 0), range);
       const push = mobile ? 6 : 38;
       for (const item of floats) {
         const outward =
@@ -124,21 +136,59 @@ export function useHeroScroll(heroRef: RefObject<HTMLElement | null>) {
       }
     };
 
-    const requestUpdate = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(update);
+    const tick = () => {
+      if (!alive) return;
+      if (window.innerHeight !== viewportH) measure();
+
+      const delta = targetY - shownY;
+      if (Math.abs(delta) < 0.5) {
+        shownY = targetY;
+        apply(shownY);
+        running = 0;
+        return;
+      }
+
+      shownY += delta * FOLLOW;
+      apply(shownY);
+      running = requestAnimationFrame(tick);
     };
 
-    update();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    motion.addEventListener("change", requestUpdate);
+    const start = () => {
+      if (motion.matches) {
+        if (running) cancelAnimationFrame(running);
+        running = 0;
+        shownY = targetY;
+        apply(shownY);
+        return;
+      }
+      if (!running) running = requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      targetY = window.scrollY;
+      start();
+    };
+
+    const onResize = () => {
+      measure();
+      targetY = shownY = window.scrollY;
+      if (running) cancelAnimationFrame(running);
+      running = 0;
+      apply(shownY);
+    };
+
+    measure();
+    apply(shownY);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    motion.addEventListener("change", onResize);
 
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-      motion.removeEventListener("change", requestUpdate);
+      alive = false;
+      if (running) cancelAnimationFrame(running);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      motion.removeEventListener("change", onResize);
     };
   }, [heroRef]);
 }
