@@ -3,6 +3,8 @@
  * @license Apache-2.0
  */
 
+"use client";
+
 import { ContactBand } from "@/components/ContactBand";
 import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
