@@ -89,8 +89,7 @@ export const hero = {
   availability: "Open to Summer 2027 internships",
   firstName: "Chris",
   lastName: "Cardoza",
-  summaryLead: "Full-stack developer & CS student in Montreal. I build with",
-  stack: ["C# / .NET", "React / Next.js", "SQL"],
+  summary: "Full-stack developer & CS student in Montreal.",
   primaryCta: "View my projects",
   primaryHref: "#projects",
 };
@@ -106,7 +105,7 @@ export const heroTags = [
     id: "tagR",
     side: "r" as const,
     kicker: "Next",
-    lines: ["Concordia University", "Montreal, QC"],
+    lines: ["Syndicate Vision", "Winter 2027"],
   },
 ];
 
@@ -131,6 +130,8 @@ export const floatingLogos: FloatingLogo[] = [
   { name: "VS Code", file: "vscode", x: "76%", y: "40%", size: 58, rotate: -4, depth: -0.6, duration: 7.6, delay: -4.5, back: true, hideOnMobile: true },
   { name: "JavaScript", file: "javascript", x: "38%", y: "82%", size: 58, rotate: 7, depth: -1, duration: 8.4, delay: -3, back: true, hideOnMobile: true },
   { name: "GitHub", file: "github", x: "52%", y: "6%", size: 54, rotate: -6, depth: -0.2, duration: 9, delay: -5, back: true, hideOnMobile: true },
+  { name: "Cursor", file: "cursor", x: "18%", y: "34%", size: 74, rotate: -6, depth: -0.5, duration: 8.1, delay: -1.2 },
+  { name: "Grok Bot", file: "grok", x: "90%", y: "42%", size: 74, rotate: 7, depth: -0.42, duration: 7.6, delay: -2.6 },
 ];
 
 export const projectsSection = {
@@ -209,10 +210,25 @@ export const contactSection = {
   lead: "I’m looking for a Summer 2027 software development internship. Grab my CV or say hi.",
 };
 
+export const devpost = {
+  title: "Check out my Devpost",
+  href: "https://devpost.com/ChristopherCardoza?ref_content=user-portfolio&ref_feature=portfolio&ref_medium=global-nav",
+  project: {
+    title: "HeyJenna",
+    ribbon: "HackDécouverte Winner",
+    description:
+      "Turns a real floor plan and a moodboard into a furnished 3D room, then finds IKEA pieces that fit the space, the look, and a student budget. 1st place at HackDécouverte II.",
+    image: "images/projects/hey-jenna.jpg",
+    imageAlt: "HeyJenna landing page — every room starts as a feeling",
+    href: "https://devpost.com/software/hey-jenna",
+    tags: ["React", "TypeScript", "NestJS", "Three.js", "Python"],
+  },
+};
+
 export const educationSection = {
-  kicker: "Education",
-  title: "Where I’m learning.",
-  lead: "A technical DEC in Computer Science at John Abbott, then on to university in Montreal.",
+  kicker: "Education & Experience",
+  title: "Where I’m headed.",
+  lead: "A technical DEC in Computer Science at John Abbott, then a winter internship at Syndicate Vision.",
 };
 
 export const education: School[] = [
@@ -223,10 +239,10 @@ export const education: School[] = [
     badge: "In progress",
   },
   {
-    when: "NEXT · AFTER MAY 2027",
-    title: "Concordia University",
-    where: "Montreal, QC · program to be confirmed",
-    badge: "Planned",
+    when: "NEXT · WINTER 2027",
+    title: "Syndicate Vision",
+    where: "Winter internship · Montreal, QC",
+    badge: "Next",
     planned: true,
   },
 ];
