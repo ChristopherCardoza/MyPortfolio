@@ -245,6 +245,7 @@ export const education: School[] = [
     title: "Technical DEC in Computer Science",
     where: "John Abbott College · Sainte-Anne-de-Bellevue, QC",
     badge: "In progress",
+    logo: "images/john-abbott.png",
   },
   {
     when: "NEXT · WINTER 2027",
