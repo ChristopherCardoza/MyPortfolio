@@ -105,6 +105,7 @@ export const heroTags = [
     side: "l" as const,
     kicker: "Studying",
     lines: ["CS @ John Abbott College", "DEC · May 2027"],
+    logo: "images/john-abbott.png",
   },
   {
     id: "tagR",
