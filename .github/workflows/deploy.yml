@@ -1,4 +1,4 @@
-name: Deploy React App from Subfolder
+name: Deploy static site from subfolder
 
 on:
   push:
@@ -34,8 +34,7 @@ jobs:
       - name: Upload production artifacts
         uses: actions/upload-pages-artifact@v4
         with:
-          # Change "dist" to "build" if using standard Create React App
-          path: "./personal-portfolio/dist"
+          path: "./personal-portfolio/out"
 
   deploy:
     needs: build

@@ -6,6 +6,8 @@
  * The accent colour lives in `src/index.css` as `--blue`.
  */
 
+import { basePath } from "@/base-path";
+
 export type Project = {
   title: string;
   description: string;
@@ -66,8 +68,7 @@ export type FloatingLogo = {
 
 /** Prefix a public-folder path with the GitHub Pages base (`/MyPortfolio/`). */
 export function publicUrl(path: string): string {
-  const base = import.meta.env.BASE_URL;
-  return `${base}${path.replace(/^\//, "")}`;
+  return `${basePath}/${path.replace(/^\//, "")}`;
 }
 
 export const profile = {
