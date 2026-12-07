@@ -1,4 +1,4 @@
-import { education, educationSection } from "@/data/site";
+import { education, educationSection, publicUrl } from "@/data/site";
 
 export function Education() {
   return (
@@ -15,7 +15,16 @@ export function Education() {
             className={school.planned ? "edu-card next rv" : "edu-card rv"}
           >
             <div className="when">{school.when}</div>
-            <h3>{school.title}</h3>
+            <h3>
+              {school.logo ? (
+                <img
+                  className="edu-logo"
+                  src={publicUrl(school.logo)}
+                  alt=""
+                />
+              ) : null}
+              {school.title}
+            </h3>
             <div className="where">{school.where}</div>
             <span className="badge">{school.badge}</span>
           </article>

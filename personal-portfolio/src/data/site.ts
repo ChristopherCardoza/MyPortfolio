@@ -22,6 +22,8 @@ export type Job = {
   title: string;
   org: string;
   description: string;
+  /** Public-folder path. Replaces the text monogram when set. */
+  logo?: string;
 };
 
 export type School = {
@@ -31,6 +33,7 @@ export type School = {
   badge: string;
   /** Dashed “still ahead” card. */
   planned?: boolean;
+  logo?: string;
 };
 
 export type Skill = {
@@ -108,6 +111,7 @@ export const heroTags = [
     side: "r" as const,
     kicker: "Next",
     lines: ["Syndicate Vision", "Winter 2027"],
+    logo: "images/syndicate-vision.png",
   },
 ];
 
@@ -198,6 +202,7 @@ export const experienceSection = {
 export const experience: Job[] = [
   {
     mark: "SV",
+    logo: "images/syndicate-vision.png",
     badge: "Incoming",
     when: "WINTER 2027",
     title: "Incoming Internship",
@@ -246,6 +251,7 @@ export const education: School[] = [
     where: "Winter internship · Montreal, QC",
     badge: "Next",
     planned: true,
+    logo: "images/syndicate-vision.png",
   },
 ];
 

@@ -56,6 +56,13 @@ export function Hero() {
               id={tag.id}
               aria-hidden="true"
             >
+              {"logo" in tag && tag.logo ? (
+                <img
+                  className="tag-logo"
+                  src={publicUrl(tag.logo)}
+                  alt=""
+                />
+              ) : null}
               <small>{tag.kicker}</small>
               {tag.lines.map((line, lineIndex) => (
                 <span key={line}>

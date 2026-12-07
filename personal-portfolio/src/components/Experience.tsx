@@ -1,4 +1,4 @@
-import { experience, experienceSection } from "@/data/site";
+import { experience, experienceSection, publicUrl } from "@/data/site";
 
 import { SectionHeading } from "./SectionHeading";
 
@@ -13,8 +13,12 @@ export function Experience() {
       <div className="xp-list">
         {experience.map((job) => (
           <article className="xp-card rv" key={`${job.org}-${job.title}`}>
-            <div className="xp-mark" aria-hidden="true">
-              {job.mark}
+            <div className={job.logo ? "xp-mark has-logo" : "xp-mark"}>
+              {job.logo ? (
+                <img src={publicUrl(job.logo)} alt="" />
+              ) : (
+                job.mark
+              )}
             </div>
             <div className="xp-head">
               <span className="badge badge-incoming">{job.badge}</span>
