@@ -1,60 +1,92 @@
-/**
- * @copyright 2026 Christopher Cardoza
- * @license Apache-2.0
- */
+import { useRef } from "react";
 
-import { Sparkles } from "lucide-react";
-import { motion } from "motion/react";
+import { hero, heroTags, profile, publicUrl } from "@/data/site";
+import { useHeroScroll } from "@/hooks/useHeroScroll";
 
-import { Button } from "@/components/ui/button";
-import { fadeUp, staggerContainer } from "@/lib/animations";
+import { FloatingLogos } from "./FloatingLogos";
 
-export const Hero = () => {
+export function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  useHeroScroll(heroRef);
+
   return (
-    <section id="hero" className="scroll-mt-10 py-10 lg:py-16">
-      <motion.div
-        variants={staggerContainer()}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
-        className="flex flex-col gap-6"
-      >
-        <motion.div variants={fadeUp} className="flex items-center gap-2">
-          <Sparkles className="size-6 text-primary" />
-          <span className="text-sm uppercase tracking-widest text-neutral-400">
-            Portfolio
-          </span>
-        </motion.div>
+    <section className="hero" id="top" ref={heroRef}>
+      <div className="stage" id="stage">
+        <div className="grid-bg" aria-hidden="true" />
+        <div className="halo" id="halo" aria-hidden="true" />
+        <FloatingLogos />
 
-        <motion.h1
-          variants={fadeUp}
-          className="text-4xl font-bold leading-tight text-white md:text-5xl lg:text-6xl"
-        >
-          Hi I'm Chris, Full Stack Developer 😎
-        </motion.h1>
-
-        <motion.p
-          variants={fadeUp}
-          className="max-w-2xl text-lg text-neutral-400"
-        >
-          Building modern experiences with clean design, solid architecture, and
-          thoughtful interactions.
-        </motion.p>
-
-        <motion.div variants={fadeUp} className="flex flex-wrap gap-4 pt-2">
-          <Button asChild size="lg">
-            <a href="#projects">My projects</a>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a
-              href={`${import.meta.env.BASE_URL}Christopher_Cardoza_Resume.pdf`}
-              download
-            >
+        <div className="copy" id="copy">
+          <div className="eyebrow cta-fade" id="eyebrow">
+            <span className="dot" aria-hidden="true" />
+            {hero.availability}
+          </div>
+          <h1 id="name">
+            {hero.firstName}
+            <br />
+            <span>{hero.lastName}</span>
+          </h1>
+          <p className="sub cta-fade" id="sub">
+            {hero.summaryLead}
+            {hero.stack.map((item, index) => {
+              const separator =
+                index === 0
+                  ? " "
+                  : index === hero.stack.length - 1
+                    ? " and "
+                    : ", ";
+              return (
+                <span key={item}>
+                  {separator}
+                  <strong>{item}</strong>
+                </span>
+              );
+            })}
+            .
+          </p>
+          <div className="cta cta-fade" id="cta">
+            <a className="btn btn-primary" href={hero.primaryHref}>
+              {hero.primaryCta} <span aria-hidden="true">→</span>
+            </a>
+            <a className="btn btn-ghost" href={publicUrl(profile.cv)} download>
               Download CV
             </a>
-          </Button>
-        </motion.div>
-      </motion.div>
+          </div>
+        </div>
+
+        <div className="photo" id="photo">
+          <img
+            src={publicUrl(profile.photo)}
+            alt={profile.photoAlt}
+            width={612}
+            height={1111}
+          />
+        </div>
+
+        <div className="tags-row">
+          {heroTags.map((tag) => (
+            <div
+              key={tag.id}
+              className={`tag ${tag.side}`}
+              id={tag.id}
+              aria-hidden="true"
+            >
+              <small>{tag.kicker}</small>
+              {tag.lines.map((line, lineIndex) => (
+                <span key={line}>
+                  {lineIndex > 0 ? <br /> : null}
+                  {line}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <div className="scrollcue" id="cue" aria-hidden="true">
+          <i />
+          Scroll
+        </div>
+      </div>
     </section>
   );
-};
+}
