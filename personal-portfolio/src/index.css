@@ -359,7 +359,7 @@ h1 span {
   left: 50%;
   bottom: 0;
   height: min(68vh, 780px);
-  aspect-ratio: 612 / 1111;
+  aspect-ratio: 655 / 1148;
   transform: translate(-50%, 105%);
   z-index: 3;
   will-change: transform;

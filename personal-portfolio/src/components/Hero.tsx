@@ -58,8 +58,8 @@ export function Hero() {
           <img
             src={publicUrl(profile.photo)}
             alt={profile.photoAlt}
-            width={612}
-            height={1111}
+            width={655}
+            height={1148}
           />
         </div>
 
