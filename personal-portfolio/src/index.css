@@ -488,6 +488,12 @@ h1 span {
 .float .chip img {
   width: 56%;
   height: 56%;
+  object-fit: contain;
+}
+
+.float .chip img.app-icon {
+  width: 78%;
+  height: 78%;
 }
 
 .float .chip em {

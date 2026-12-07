@@ -57,6 +57,8 @@ export type FloatingLogo = {
   hideOnMobile?: boolean;
   /** Nudge a logo on small screens so it stays off the hero buttons. */
   mobile?: { x: string; y: string };
+  /** File extension in `public/logos`. Defaults to svg. */
+  ext?: "svg" | "png";
 };
 
 /** Prefix a public-folder path with the GitHub Pages base (`/MyPortfolio/`). */
@@ -131,7 +133,7 @@ export const floatingLogos: FloatingLogo[] = [
   { name: "JavaScript", file: "javascript", x: "38%", y: "82%", size: 58, rotate: 7, depth: -1, duration: 8.4, delay: -3, back: true, hideOnMobile: true },
   { name: "GitHub", file: "github", x: "52%", y: "6%", size: 54, rotate: -6, depth: -0.2, duration: 9, delay: -5, back: true, hideOnMobile: true },
   { name: "Cursor", file: "cursor", x: "18%", y: "34%", size: 74, rotate: -6, depth: -0.5, duration: 8.1, delay: -1.2 },
-  { name: "Grok Bot", file: "grok", x: "90%", y: "42%", size: 74, rotate: 7, depth: -0.42, duration: 7.6, delay: -2.6 },
+  { name: "Grok Bot", file: "grok", ext: "png", x: "90%", y: "42%", size: 74, rotate: 7, depth: -0.42, duration: 7.6, delay: -2.6 },
 ];
 
 export const projectsSection = {

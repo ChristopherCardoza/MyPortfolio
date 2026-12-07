@@ -36,7 +36,11 @@ export function FloatingLogos() {
             data-x={Number.parseFloat(logo.x)}
           >
             <div className="chip">
-              <img src={publicUrl(`logos/${logo.file}.svg`)} alt="" />
+              <img
+                src={publicUrl(`logos/${logo.file}.${logo.ext ?? "svg"}`)}
+                alt=""
+                className={logo.ext === "png" ? "app-icon" : undefined}
+              />
               <em>{logo.name}</em>
             </div>
           </div>
