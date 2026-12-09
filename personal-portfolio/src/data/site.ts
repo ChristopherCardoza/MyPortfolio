@@ -2,7 +2,7 @@
  * Portfolio content.
  *
  * Edit this file to change the hero, projects, experience, education,
- * skills, and links. Image and CV paths are relative to `public/`.
+ * skills, pets, and links. Image and CV paths are relative to `public/`.
  * The accent colour lives in `src/index.css` as `--blue`.
  */
 
@@ -46,6 +46,16 @@ export type Skill = {
 export type SkillGroup = {
   title: string;
   items: Skill[];
+};
+
+export type Pet = {
+  species: string;
+  action: string;
+  image: string;
+  imageAlt: string;
+  logo: string;
+  /** Center of the logo chip, as percentages of the square illustration. */
+  logoAt: { x: string; y: string };
 };
 
 export type FloatingLogo = {
@@ -303,5 +313,54 @@ export const skillGroups: SkillGroup[] = [
       { name: "ClickUp", icon: "logos/clickup.svg" },
       { name: "Android Studio", icon: "logos/androidstudio.svg" },
     ],
+  },
+];
+
+export const petsSection = {
+  kicker: "At home",
+  title: "Meet the pets.",
+  lead: "Five housemates, each one paired with a logo from the toolbox.",
+};
+
+export const pets: Pet[] = [
+  {
+    species: "Crested gecko",
+    action: "Licking React",
+    image: "images/pets/gecko.png",
+    imageAlt: "Illustrated crested gecko with its tongue out",
+    logo: "logos/react.svg",
+    logoAt: { x: "79%", y: "32.5%" },
+  },
+  {
+    species: "Yellow budgie",
+    action: "Holding TypeScript",
+    image: "images/pets/yellow-budgie.png",
+    imageAlt: "Illustrated yellow budgie with one foot raised",
+    logo: "logos/typescript.svg",
+    logoAt: { x: "50.5%", y: "40%" },
+  },
+  {
+    species: "Blue budgie",
+    action: "Holding JavaScript",
+    image: "images/pets/blue-budgie.png",
+    imageAlt: "Illustrated pale blue budgie with one foot raised",
+    logo: "logos/javascript.svg",
+    logoAt: { x: "44%", y: "42.5%" },
+  },
+  {
+    species: "Amano shrimp",
+    action: "Cleaning C#",
+    image: "images/pets/shrimp.png",
+    imageAlt: "Illustrated spotted Amano shrimp",
+    logo: "logos/csharp.svg",
+    logoAt: { x: "37%", y: "63%" },
+  },
+  {
+    species: "Nerite snail",
+    action: "Chasing FastAPI",
+    image: "images/pets/snail.png",
+    imageAlt: "Illustrated orange nerite snail with black spots",
+    logo: "logos/fastapi.svg",
+    logoAt: { x: "83%", y: "49%" },
   },
 ];
