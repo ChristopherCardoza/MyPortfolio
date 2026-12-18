@@ -1180,6 +1180,76 @@ h2 {
   height: 24px;
 }
 
+/* creativity */
+.creativity {
+  background: var(--bg-2);
+  padding: 96px 0 28px;
+  border-top: 1px solid var(--line);
+  overflow: clip;
+}
+
+.creativity-lead {
+  max-width: 42em;
+  margin: -12px 0 8px;
+  color: var(--ink-2);
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.story {
+  display: grid;
+  gap: 88px;
+  margin-top: 56px;
+  padding-bottom: 72px;
+}
+
+.scene {
+  margin: 0;
+}
+
+.scene.rv {
+  opacity: 0;
+  transform: translateX(-56px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.scene.rv.from-right {
+  transform: translateX(56px);
+}
+
+.scene.rv.in,
+.scene.rv.from-right.in {
+  opacity: 1;
+  transform: none;
+}
+
+.scene-shift {
+  position: relative;
+  will-change: transform;
+}
+
+.scene img {
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+.scene figcaption {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgb(11 22 48 / 62%);
+  color: #fff;
+  font: 500 13px "Geist Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 footer {
   background: #fff;
   padding: 34px 0 46px;
@@ -1376,6 +1446,30 @@ footer .container {
   .sec-head {
     margin-bottom: 30px;
   }
+
+  .creativity {
+    padding: 72px 0 12px;
+  }
+
+  .creativity-lead {
+    font-size: 17px;
+    margin-top: 0;
+  }
+
+  .story {
+    gap: 22vh;
+    margin-top: 36px;
+    padding-bottom: 56px;
+  }
+
+  .scene img {
+    border-radius: 20px;
+  }
+
+  .scene figcaption {
+    left: 14px;
+    bottom: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1389,10 +1483,16 @@ footer .container {
     animation: none;
   }
 
-  .rv {
+  .rv,
+  .scene.rv,
+  .scene.rv.from-right {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .scene-shift {
+    transform: none !important;
   }
 
   .hero {

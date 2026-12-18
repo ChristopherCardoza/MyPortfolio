@@ -6,6 +6,7 @@
 "use client";
 
 import { ContactBand } from "@/components/ContactBand";
+import { Creativity } from "@/components/Creativity";
 import { Education } from "@/components/Education";
 import { Experience } from "@/components/Experience";
 import { Footer } from "@/components/Footer";
@@ -35,6 +36,7 @@ export const App = () => {
           </div>
         </section>
         <Skills />
+        <Creativity />
       </main>
       <Footer />
     </>

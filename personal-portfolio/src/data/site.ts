@@ -2,7 +2,7 @@
  * Portfolio content.
  *
  * Edit this file to change the hero, projects, experience, education,
- * skills, and links. Image and CV paths are relative to `public/`.
+ * skills, creativity, and links. Image and CV paths are relative to `public/`.
  * The accent colour lives in `src/index.css` as `--blue`.
  */
 
@@ -303,5 +303,30 @@ export const skillGroups: SkillGroup[] = [
       { name: "ClickUp", icon: "logos/clickup.svg" },
       { name: "Android Studio", icon: "logos/androidstudio.svg" },
     ],
+  },
+];
+
+export const creativitySection = {
+  kicker: "Off the clock",
+  title: "Creativity, through and through.",
+  lead: "From growing up as an iPad kid and building creative worlds, to loving to scape and stock an aquarium, creativity is my interest through and through. Software has become my way of pursuing that passion.",
+};
+
+export const creativityScenes = [
+  {
+    caption: "Creative builds",
+    image: "images/creativity/builds.jpg",
+    alt: "A Minecraft town of wooden houses around a tall stone cathedral",
+    from: "left" as const,
+    width: 960,
+    height: 475,
+  },
+  {
+    caption: "Aquarium",
+    image: "images/creativity/aquarium.jpg",
+    alt: "A planted aquarium with driftwood, rocks, and tall green plants",
+    from: "right" as const,
+    width: 896,
+    height: 481,
   },
 ];
