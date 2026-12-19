@@ -231,6 +231,14 @@ export const devpost = {
     imageAlt: "HeyJenna landing page — every room starts as a feeling",
     href: "https://devpost.com/software/hey-jenna",
     tags: ["React", "TypeScript", "NestJS", "Three.js", "Python"],
+    teamPhoto: {
+      image: "images/projects/hackdecouverte-team.jpg",
+      imageAlt:
+        "HackDécouverte II winning team holding their prizes in front of the chalkboard",
+      caption: "HackDécouverte II",
+      width: 1280,
+      height: 853,
+    },
   },
 };
 

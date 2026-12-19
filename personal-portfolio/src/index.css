@@ -842,6 +842,46 @@ h2 {
   }
 }
 
+.polaroid-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 56px 0 8px;
+}
+
+.polaroid {
+  position: relative;
+  width: min(460px, 100%);
+  margin: 0;
+  padding: 14px 14px 58px;
+  background: #fff;
+  box-shadow:
+    0 18px 40px -22px rgba(11, 22, 48, 0.4),
+    0 2px 6px rgba(11, 22, 48, 0.06);
+  transform: rotate(-2.4deg);
+  transition: transform 0.25s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  background: #f4f1ea;
+}
+
+.polaroid figcaption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  text-align: center;
+  color: var(--ink-2);
+  font: 500 16px "Geist", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
 .btn-logo {
   width: 18px;
   height: 18px;
@@ -1408,6 +1448,20 @@ footer .container {
     padding: 24px;
   }
 
+  .polaroid-wrap {
+    margin-top: 40px;
+  }
+
+  .polaroid {
+    width: min(340px, 100%);
+    padding: 10px 10px 48px;
+  }
+
+  .polaroid figcaption {
+    bottom: 14px;
+    font-size: 15px;
+  }
+
   .cta-band {
     padding: 36px 24px;
     border-radius: 28px;
@@ -1563,6 +1617,7 @@ footer .container {
 
   .card,
   .feature,
+  .polaroid,
   .xp-card,
   .item,
   .btn,
@@ -1575,6 +1630,7 @@ footer .container {
 
   .card:hover,
   .feature:hover,
+  .polaroid:hover,
   .xp-card:hover,
   .item:hover,
   .btn-primary:hover,
