@@ -84,6 +84,19 @@ export function Projects() {
             <span className="sr-only"> (opens in a new tab)</span>
           </div>
         </a>
+        <figure className="polaroid-wrap rv">
+          <div className="polaroid">
+            <img
+              src={publicUrl(project.teamPhoto.image)}
+              alt={project.teamPhoto.imageAlt}
+              width={project.teamPhoto.width}
+              height={project.teamPhoto.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{project.teamPhoto.caption}</figcaption>
+          </div>
+        </figure>
       </div>
     </>
   );
